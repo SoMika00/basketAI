@@ -116,7 +116,11 @@ export async function loader({ request, params }) {
       headers: {
         ...corsHeaders(request),
         "Content-Type": format.contentType,
-        "Content-Disposition": buildContentDisposition(conversationId, extension),
+        "Content-Disposition": buildContentDisposition(
+          conversationId,
+          extension,
+          url.searchParams.get("download") === "1"
+        ),
       },
     });
   } catch (error) {
